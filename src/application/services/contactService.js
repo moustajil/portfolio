@@ -2,6 +2,7 @@
  * Application Layer - Contact Service
  * ===================================
  * Business logic for contact message handling
+ * Works directly with local storage (no API calls)
  */
 
 /**
@@ -9,8 +10,7 @@
  * Handles all contact-related operations
  */
 class ContactService {
-    constructor(repository) {
-        this.repository = repository;
+    constructor() {
         this.messageHistory = [];
         this.maxHistorySize = 50;
     }
@@ -29,16 +29,8 @@ class ContactService {
                 return Result.failure('Validation failed', validation.errors);
             }
 
-            // Submit to repository
-            const result = await this.repository.submitMessage(contactMessage);
-
             // Store in history
             this.addToHistory(contactMessage);
-
-            // Try to send email notification (non-blocking)
-            this.repository.sendEmailNotification(contactMessage).catch(error => {
-                console.warn('Email notification failed:', error);
-            });
 
             return Result.success(
                 contactMessage.toJSON(),
@@ -189,118 +181,12 @@ class ContactService {
     }
 }
 
-/**
- * Email Service
- * Handles email-related operations
- */
-class EmailService {
-    constructor(apiClient) {
-        this.apiClient = apiClient;
-        this.emailQueue = [];
-        this.isProcessing = false;
-    }
-
-    /**
-     * Send email
-     */
-    async sendEmail(to, subject, body, html = false) {
-        try {
-            const emailData = {
-                to,
-                subject,
-                body,
-                html,
-                sentAt: new Date().toISOString()
-            };
-
-            const response = await this.apiClient.post('/api/email/send', emailData);
-            return Result.success(response, 'Email sent successfully');
-        } catch (error) {
-            console.error('EmailService: Error sending email', error);
-            return Result.failure('Failed to send email', [error.message]);
-        }
-    }
-
-    /**
-     * Queue email for later sending
-     */
-    queueEmail(to, subject, body, html = false) {
-        const email = {
-            to,
-            subject,
-            body,
-            html,
-            queuedAt: new Date().toISOString(),
-            status: 'queued'
-        };
-
-        this.emailQueue.push(email);
-        this.processQueue();
-
-        return Result.success(email, 'Email queued');
-    }
-
-    /**
-     * Process email queue
-     */
-    async processQueue() {
-        if (this.isProcessing || this.emailQueue.length === 0) {
-            return;
-        }
-
-        this.isProcessing = true;
-
-        try {
-            while (this.emailQueue.length > 0) {
-                const email = this.emailQueue.shift();
-                email.status = 'processing';
-
-                try {
-                    await this.sendEmail(email.to, email.subject, email.body, email.html);
-                    email.status = 'sent';
-                } catch (error) {
-                    email.status = 'failed';
-                    email.error = error.message;
-                    // Re-queue failed emails
-                    this.emailQueue.push(email);
-                }
-            }
-        } finally {
-            this.isProcessing = false;
-        }
-    }
-
-    /**
-     * Get queue status
-     */
-    getQueueStatus() {
-        return Result.success({
-            queueSize: this.emailQueue.length,
-            isProcessing: this.isProcessing,
-            emails: this.emailQueue
-        }, 'Queue status retrieved');
-    }
-
-    /**
-     * Clear queue
-     */
-    clearQueue() {
-        const count = this.emailQueue.length;
-        this.emailQueue = [];
-        return Result.success({ cleared: count }, 'Email queue cleared');
-    }
-}
-
-// Create and export singleton instances
-const contactRepository = new ContactRepository(new ApiClient());
-const contactService = new ContactService(contactRepository);
-const emailService = new EmailService(new ApiClient());
+// Create and export singleton instance
+const contactService = new ContactService();
 
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         ContactService,
-        EmailService,
-        contactService,
-        emailService
+        contactService
     };
 }

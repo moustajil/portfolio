@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Futuristic Landing — Glass & Neon</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis (smooth scrolling) -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.1.0/dist/lenis.min.js"></script>
+
+</head>
+<body>
+  <div id="app">
+    <!-- Animated gradient backdrop + mouse light -->
+    <div class="bg-gradient" aria-hidden="true"></div>
+    <div id="mouseLight" class="mouse-light" aria-hidden="true"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+      <div class="loader-inner">
+        <div class="logo">☯</div>
+        <div class="loader-bar"><span></span></div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+      <nav class="nav container">
+        <a class="brand" href="#">NeonForge</a>
+        <div class="nav-actions">
+          <button class="btn btn-ghost" data-magnetic>Contact</button>
+          <button class="btn btn-neon" data-magnetic>Get Started</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title">Build the future with elegant systems</h1>
+          <p class="hero-sub">Glassmorphism UI, floating motion, and premium neon interactions — crafted for modern SaaS experiences.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-magnetic" data-magnetic>Explore</button>
+            <button class="btn btn-outline" data-magnetic>See How</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="card-stack">
+            <div class="glass-card floating" data-depth="0.12">
+              <h3>Realtime Analytics</h3>
+              <p>Visualize event streams with ultra-low latency.</p>
+            </div>
+            <div class="glass-card floating" data-depth="0.08">
+              <h3>Mobile-First</h3>
+              <p>Native experiences powered by .NET MAUI & Xamarin.</p>
+            </div>
+            <div class="glass-card floating big" data-depth="0.04">
+              <h3>Secure by Design</h3>
+              <p>Enterprise-grade security and privacy controls.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features / Parallax Sections -->
+    <section class="features">
+      <div class="container">
+        <div class="feature" id="f1">
+          <div class="feature-inner glass-panel" data-animate>
+            <h4>Architecture</h4>
+            <p>Clean Architecture patterns, readable code, and maintainable modules.</p>
+          </div>
+        </div>
+
+        <div class="feature" id="f2">
+          <div class="feature-inner glass-panel" data-animate>
+            <h4>Performance</h4>
+            <p>Optimized critical paths, code-splitting, and fast load times.</p>
+          </div>
+        </div>
+
+        <div class="feature" id="f3">
+          <div class="feature-inner glass-panel" data-animate>
+            <h4>Design</h4>
+            <p>Premium UI with subtle motion and delightful micro-interactions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 NeonForge</div>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Canvas particles and modular scripts -->
+  <canvas id="particlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

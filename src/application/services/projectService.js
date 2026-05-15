@@ -2,7 +2,7 @@
  * Application Layer - Project Service
  * ====================================
  * Business logic for portfolio project management
- * Acts as intermediary between presentation and infrastructure layers
+ * Works directly with data (no API calls)
  */
 
 /**
@@ -10,8 +10,8 @@
  * Handles all project-related business operations
  */
 class ProjectService {
-    constructor(repository) {
-        this.repository = repository;
+    constructor() {
+        // No dependencies - works with DataService directly
     }
 
     /**
@@ -19,7 +19,7 @@ class ProjectService {
      */
     async getAllProjects() {
         try {
-            const projects = await this.repository.getProjects();
+            const projects = DataService.getProjects();
             return Result.success(projects, 'Projects retrieved successfully');
         } catch (error) {
             console.error('ProjectService: Error getting projects', error);
@@ -36,7 +36,7 @@ class ProjectService {
                 return Result.failure('Project ID is required');
             }
 
-            const project = await this.repository.getProject(projectId);
+            const project = DataService.getProject(projectId);
             
             if (!project) {
                 return Result.failure(`Project with ID ${projectId} not found`);
@@ -58,7 +58,7 @@ class ProjectService {
                 return Result.failure('Technology name is required');
             }
 
-            const allProjects = await this.repository.getProjects();
+            const allProjects = DataService.getProjects();
             const filtered = allProjects.filter(p => 
                 p.technologies && 
                 p.technologies.some(t => t.toLowerCase().includes(technology.toLowerCase()))
@@ -76,8 +76,7 @@ class ProjectService {
      */
     async getProjectsGrouped() {
         try {
-            const projects = await this.repository.getProjects();
-            const grouped = this.groupProjectsByTechnology(projects);
+            const projects = DataService.getProjects();
             return Result.success(grouped, 'Projects grouped successfully');
         } catch (error) {
             console.error('ProjectService: Error grouping projects', error);
@@ -90,7 +89,7 @@ class ProjectService {
      */
     async getFeaturedProjects(limit = 3) {
         try {
-            const projects = await this.repository.getProjects();
+            const projects = DataService.getProjects();
             const featured = projects.slice(0, Math.min(limit, projects.length));
             return Result.success(featured, `Retrieved ${featured.length} featured projects`);
         } catch (error) {
@@ -108,7 +107,7 @@ class ProjectService {
                 return Result.failure('Search query is required');
             }
 
-            const projects = await this.repository.getProjects();
+            const projects = DataService.getProjects();
             const searchTerm = query.toLowerCase();
             
             const results = projects.filter(p => 
@@ -129,7 +128,7 @@ class ProjectService {
      */
     async getProjectStats() {
         try {
-            const projects = await this.repository.getProjects();
+            const projects = DataService.getProjects();
             
             const stats = {
                 total: projects.length,
@@ -194,8 +193,7 @@ class ProjectService {
 }
 
 // Create and export singleton instance
-const projectRepository = new PortfolioRepository(new ApiClient());
-const projectService = new ProjectService(projectRepository);
+const projectService = new ProjectService();
 
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
