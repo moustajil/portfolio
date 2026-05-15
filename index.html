@@ -1,233 +1,212 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Full Stack .NET and Mobile Developer Portfolio - Showcasing clean architecture projects">
-    <meta name="keywords" content="Full Stack Developer, .NET, Mobile Development, Clean Architecture">
-    <title>Full Stack Developer Portfolio</title>
-    
-    <!-- CSS Files -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Premium animated mobile app landing page with polished gradients, ios mockup animations, and smooth GSAP motion.">
+    <meta name="keywords" content="mobile app landing, startup design, GSAP, Swiper, dark mode, hero animations">
+    <title>Aerio – Mobile Experience Redefined</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/10.1.0/swiper-bundle.min.css" integrity="sha512-QiIEDkYbnAlUz7JZxZmV9T+3Uq3cDrlGXzMtz/f8ELskjUFm7N4bCOkHgsZxKCa7+3az+T67Q04Mrb8sEKAeZw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="src/presentation/styles/base.css">
     <link rel="stylesheet" href="src/presentation/styles/layout.css">
     <link rel="stylesheet" href="src/presentation/styles/components.css">
     <link rel="stylesheet" href="src/presentation/styles/responsive.css">
 </head>
-<body>
-    <!-- Navigation -->
+<body class="dark-mode">
+    <div class="page-transition"></div>
+    <div class="custom-cursor"></div>
+
     <nav class="navbar">
-        <div class="container">
-            <div class="navbar-brand">
-                <h1 class="logo">Dev Portfolio</h1>
-            </div>
+        <div class="container navbar-inner">
+            <a href="#home" class="navbar-brand">AERIO</a>
             <ul class="nav-menu">
                 <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#stats" class="nav-link">Stats</a></li>
+                <li><a href="#screens" class="nav-link">Screens</a></li>
+                <li><a href="#cta" class="nav-link">Get Started</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="navbar-actions">
+                <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode">☀️</button>
+                <a href="#cta" class="btn btn-primary">Download App</a>
             </div>
+            <button class="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h2 class="hero-title">Full Stack Developer</h2>
-                <p class="hero-subtitle">.NET | Mobile Development | Clean Architecture</p>
-                <p class="hero-description">Crafting scalable, maintainable applications with modern architecture patterns</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I'm a passionate Full Stack developer with expertise in building robust .NET applications and cross-platform mobile solutions. I specialize in Clean Architecture principles and SOLID design patterns to create maintainable, scalable applications.</p>
-                    <p>With years of experience in enterprise-level development, I've worked on diverse projects ranging from microservices architectures to mobile applications. My approach focuses on code quality, performance optimization, and delivering exceptional user experiences.</p>
-                </div>
-                <div class="about-highlights">
-                    <div class="highlight-item">
-                        <h3>Backend</h3>
-                        <p>ASP.NET Core, Entity Framework, Microservices</p>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-shape blob blob-1"></div>
+            <div class="hero-shape blob blob-2"></div>
+            <div class="hero-shape wave wave-1"></div>
+            <div class="hero-shape wave wave-2"></div>
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <span class="eyebrow">Premium Mobile Launch</span>
+                    <h1>Build delightful mobile experiences with effortless motion and beautiful product polish.</h1>
+                    <p>Launch your next app with a premium landing page that feels as modern and fluid as Stripe, Linear, and the best startup brands.</p>
+                    <div class="hero-buttons">
+                        <a href="#screens" class="btn btn-primary">See Screens</a>
+                        <a href="#features" class="btn btn-secondary">Explore Features</a>
                     </div>
-                    <div class="highlight-item">
-                        h3>Mobile</h3>
-                        <p>XAMARIN, Flutter, React Native</p>
-                    </div>
-                    <div class="highlight-item">
-                        <h3>Frontend</h3>
-                        <p>HTML5, CSS3, JavaScript, Angular, React</p>
+                    <div class="hero-badges">
+                        <span class="badge">Auto-play interactions</span>
+                        <span class="badge">Floating UI system</span>
+                        <span class="badge">Dark / light mode</span>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Technical Skills</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="skills-grid">
-                <!-- Backend Skills -->
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Backend</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">.NET Core</span>
-                        <span class="skill-tag">ASP.NET</span>
-                        <span class="skill-tag">Entity Framework</span>
-                        <span class="skill-tag">SQL Server</span>
-                        <span class="skill-tag">Microservices</span>
-                        <span class="skill-tag">REST APIs</span>
+                <div class="hero-mockup reveal delay">
+                    <div class="mockup-phone">
+                        <div class="mockup-camera"></div>
+                        <div class="mockup-screen">
+                            <img src="src/presentation/assets/images.jpeg" alt="App screen preview" loading="lazy">
+                        </div>
+                        <div class="mockup-footer"></div>
                     </div>
-                </div>
-
-                <!-- Mobile Development -->
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Mobile Development</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Xamarin</span>
-                        <span class="skill-tag">Flutter</span>
-                        <span class="skill-tag">React Native</span>
-                        <span class="skill-tag">MVVM</span>
-                        <span class="skill-tag">Native SDKs</span>
-                    </div>
-                </div>
-
-                <!-- Frontend Skills -->
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Frontend</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">Angular</span>
-                        <span class="skill-tag">React</span>
-                    </div>
-                </div>
-
-                <!-- Architecture & Patterns -->
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Architecture & Patterns</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Clean Architecture</span>
-                        <span class="skill-tag">SOLID Principles</span>
-                        <span class="skill-tag">Design Patterns</span>
-                        <span class="skill-tag">DDD</span>
-                        <span class="skill-tag">CQRS</span>
-                    </div>
-                </div>
-
-                <!-- Tools & DevOps -->
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Tools & DevOps</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Azure</span>
-                        <span class="skill-tag">CI/CD</span>
-                        <span class="skill-tag">Unit Testing</span>
-                    </div>
-                </div>
-
-                <!-- Other -->
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Other Skills</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Agile</span>
-                        <span class="skill-tag">Code Review</span>
-                        <span class="skill-tag">Team Leadership</span>
-                        <span class="skill-tag">Problem Solving</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="projects-grid" id="projectsContainer">
-                <!-- Projects will be loaded dynamically by JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="contact-content">
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <input type="text" class="form-input" id="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" class="form-input" id="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" class="form-input" id="subject" placeholder="Subject" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea class="form-input" id="message" rows="5" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                </form>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <h3>Connect</h3>
-                        <div class="social-links">
-                            <a href="#" class="social-link" target="_blank">GitHub</a>
-                            <a href="#" class="social-link" target="_blank">LinkedIn</a>
-                            <a href="#" class="social-link" target="_blank">Twitter</a>
+                    <div class="mockup-floating">
+                        <div class="floating-card card-1">
+                            <strong>35%</strong>
+                            <p>Faster onboarding flow</p>
+                        </div>
+                        <div class="floating-card card-2">
+                            <strong>Live</strong>
+                            <p>Realtime sync & team motion</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
+        <section class="featured-section" id="features">
+            <div class="container section-inner">
+                <div class="section-heading reveal">
+                    <span class="eyebrow">Why Aerio</span>
+                    <h2>Design systems, motion, and clarity for modern product teams.</h2>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card reveal delay-1">
+                        <span class="feature-icon">✨</span>
+                        <h3>Animated UI workflow</h3>
+                        <p>Floating cards, morphing backgrounds, and micro-interactions that elevate every scroll.</p>
+                    </article>
+                    <article class="feature-card reveal delay-2">
+                        <span class="feature-icon">📱</span>
+                        <h3>iPhone mockup ready</h3>
+                        <p>Showcase clean mobile screens with a premium device frame and subtle parallax motion.</p>
+                    </article>
+                    <article class="feature-card reveal delay-3">
+                        <span class="feature-icon">⚡</span>
+                        <h3>Instant feedback</h3>
+                        <p>Auto-playing sections and interactive counters keep attention focused on core value.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section" id="stats">
+            <div class="container stats-grid">
+                <div class="stat-card reveal">
+                    <span class="stat-value" data-value="4.8">0</span>
+                    <p>App store rating</p>
+                </div>
+                <div class="stat-card reveal delay-1">
+                    <span class="stat-value" data-value="120">0</span>
+                    <p>Weekly growth</p>
+                </div>
+                <div class="stat-card reveal delay-2">
+                    <span class="stat-value" data-value="95">0</span>
+                    <p>Customer retention</p>
+                </div>
+                <div class="stat-card reveal delay-3">
+                    <span class="stat-value" data-value="8">0</span>
+                    <p>Secured integrations</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="screens-section" id="screens">
+            <div class="container section-inner">
+                <div class="section-heading reveal">
+                    <span class="eyebrow">Snapshots</span>
+                    <h2>Auto-playing app screens for polished product storytelling.</h2>
+                </div>
+                <div class="screen-slider swiper reveal delay-1">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide screen-card">
+                            <img src="src/presentation/assets/images.jpeg" alt="Dashboard screen" loading="lazy">
+                            <div class="screen-copy">
+                                <h3>Daily insights</h3>
+                                <p>Track your engagement and growth with a minimalist dashboard.</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide screen-card">
+                            <img src="src/presentation/assets/images.jpeg" alt="Messaging screen" loading="lazy">
+                            <div class="screen-copy">
+                                <h3>Smart conversations</h3>
+                                <p>Rich messaging and quick actions designed for modern workflows.</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide screen-card">
+                            <img src="src/presentation/assets/images.jpeg" alt="Profile screen" loading="lazy">
+                            <div class="screen-copy">
+                                <h3>Personalized home</h3>
+                                <p>A curated home experience that adapts to your user behavior.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="logos-section reveal" id="partners">
+            <div class="container">
+                <p class="logos-label">Trusted by modern teams</p>
+                <div class="marquee">
+                    <div class="marquee-track">
+                        <span>Neon Labs</span>
+                        <span>FlowBase</span>
+                        <span>Nova Venture</span>
+                        <span>Pulse AI</span>
+                        <span>LaunchKit</span>
+                        <span>Neon Labs</span>
+                        <span>FlowBase</span>
+                        <span>Nova Venture</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="cta">
+            <div class="container cta-card reveal">
+                <div>
+                    <span class="eyebrow">Ready to launch</span>
+                    <h2>Bring your product story to life with a premium mobile landing page.</h2>
+                </div>
+                <div class="cta-actions">
+                    <a href="#screens" class="btn btn-primary">Start Design</a>
+                    <a href="#features" class="btn btn-secondary">View Features</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Full Stack Developer. All rights reserved.</p>
+        <div class="container footer-inner">
+            <p>Built for modern products — smooth, expressive, and performance-first.</p>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="src/infrastructure/api.js"></script>
-    <script src="src/domain/models.js"></script>
-    <script src="src/application/services/projectService.js"></script>
-    <script src="src/application/services/contactService.js"></script>
-    <script src="src/presentation/scripts/ui/navigationController.js"></script>
-    <script src="src/presentation/scripts/ui/projectController.js"></script>
-    <script src="src/presentation/scripts/ui/contactController.js"></script>
-    <script src="src/presentation/scripts/app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/10.1.0/swiper-bundle.min.js" integrity="sha512-PPzN30btBceXYOQqo0MjEozdXig5xuidcI8PoHqzLfpQ6q59NdJpE8kS9W7rsnsZ9e0cand5cKG8G9MjdKqjHQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="src/presentation/scripts/landing.js"></script>
 </body>
 </html>

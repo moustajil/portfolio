@@ -13,6 +13,7 @@ class Application {
         this.navigationController = null;
         this.projectController = null;
         this.contactController = null;
+        this.portfolioScene = null;
         this.isInitialized = false;
         this.version = '1.0.0';
     }
@@ -24,7 +25,6 @@ class Application {
         console.log(`Portfolio Application v${this.version} - Initializing...`);
 
         try {
-            // Check if DOM is ready
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', () => this.start());
             } else {
@@ -43,20 +43,18 @@ class Application {
         try {
             console.log('Portfolio Application - Starting...');
 
-            // Initialize controllers
+            this.setupPageTransition();
             this.initializeControllers();
-
-            // Setup global error handling
+            this.setupScene();
+            this.setupCustomCursor();
+            this.setupThemeToggle();
+            this.setupScrollReveal();
             this.setupErrorHandling();
-
-            // Setup performance monitoring
             this.setupPerformanceMonitoring();
 
-            // Log initialization complete
             this.isInitialized = true;
             console.log('Portfolio Application - Ready');
 
-            // Dispatch custom event
             window.dispatchEvent(new CustomEvent('portfolioAppReady'));
         } catch (error) {
             console.error('Application: Start error', error);
@@ -69,25 +67,21 @@ class Application {
      */
     initializeControllers() {
         try {
-            // Navigation Controller
             if (typeof NavigationController !== 'undefined') {
                 this.navigationController = new NavigationController();
                 console.log('NavigationController initialized');
             }
 
-            // Project Controller
             if (typeof ProjectController !== 'undefined' && typeof projectService !== 'undefined') {
                 this.projectController = new ProjectController(projectService);
                 console.log('ProjectController initialized');
             }
 
-            // Contact Controller
             if (typeof ContactController !== 'undefined' && typeof contactService !== 'undefined') {
                 this.contactController = new ContactController(contactService);
                 console.log('ContactController initialized');
             }
 
-            // Skill animations
             this.initializeSkillAnimations();
         } catch (error) {
             console.error('Application: Controller initialization error', error);
@@ -95,22 +89,151 @@ class Application {
     }
 
     /**
-     * Initialize skill animations
+     * Setup the 3D hero scene when available
+     */
+    setupScene() {
+        if (typeof PortfolioScene === 'undefined') {
+            return;
+        }
+
+        const createScene = () => {
+            if (!window.THREE) {
+                return;
+            }
+            this.portfolioScene = new PortfolioScene();
+            console.log('PortfolioScene initialized');
+        };
+
+        if (window.THREE) {
+            createScene();
+        } else {
+            window.addEventListener('load', createScene, { once: true });
+        }
+    }
+
+    /**
+     * Setup animated cursor interactions
+     */
+    setupCustomCursor() {
+        const cursor = document.querySelector('.custom-cursor');
+        if (!cursor) return;
+
+        document.addEventListener('mousemove', (event) => {
+            cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+        });
+
+        const hoverTargets = document.querySelectorAll('a, button, .btn, .hero-card, .project-card');
+        hoverTargets.forEach((item) => {
+            item.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+            item.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+        });
+    }
+
+    /**
+     * Setup the theme toggle and load preferred mode
+     */
+    setupThemeToggle() {
+        const themeToggle = document.querySelector('.theme-toggle');
+        if (!themeToggle) return;
+
+        const storedTheme = localStorage.getItem('portfolioTheme');
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        const activeTheme = storedTheme || (prefersLight ? 'light' : 'dark');
+
+        const applyTheme = (theme) => {
+            document.body.classList.toggle('light-mode', theme === 'light');
+            document.body.classList.toggle('dark-mode', theme === 'dark');
+            themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
+            themeToggle.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`);
+            localStorage.setItem('portfolioTheme', theme);
+        };
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+            applyTheme(nextTheme);
+        });
+
+        applyTheme(activeTheme);
+    }
+
+    /**
+     * Setup section reveal animations and skill bar motion
+     */
+    setupScrollReveal() {
+        const revealItems = document.querySelectorAll('.reveal-on-scroll');
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, observerRef) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observerRef.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.16
+            });
+
+            revealItems.forEach((item) => observer.observe(item));
+        }
+
+        if (window.gsap && window.gsap.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.utils.toArray('.reveal-on-scroll').forEach((section) => {
+                gsap.from(section, {
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 85%',
+                        once: true
+                    }
+                });
+            });
+
+            gsap.utils.toArray('.skill-bar-fill').forEach((bar) => {
+                gsap.fromTo(bar, {
+                    width: '0%'
+                }, {
+                    width: bar.dataset.value,
+                    duration: 1.4,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: bar,
+                        start: 'top 90%',
+                        once: true
+                    }
+                });
+            });
+
+            gsap.to('.navbar', {
+                backgroundColor: 'rgba(5, 4, 11, 0.93)',
+                boxShadow: '0 22px 60px rgba(53, 40, 118, 0.35)',
+                scrollTrigger: {
+                    trigger: '#home',
+                    start: 'bottom top',
+                    end: 'bottom top',
+                    scrub: 0.5
+                }
+            });
+        }
+    }
+
+    /**
+     * Initialize skill tag animation fallback
      */
     initializeSkillAnimations() {
         const skillTags = document.querySelectorAll('.skill-tag');
-        
         skillTags.forEach((tag, index) => {
-            // Add staggered animation
             setTimeout(() => {
                 tag.style.opacity = '0';
                 tag.style.animation = 'none';
-                
-                // Trigger reflow to restart animation
                 void tag.offsetWidth;
-                
-                tag.style.animation = 'fadeIn 0.5s ease-out forwards';
-            }, index * 50);
+                tag.style.animation = 'fadeIn 0.45s ease-out forwards';
+            }, index * 60);
         });
     }
 
@@ -118,14 +241,12 @@ class Application {
      * Setup global error handling
      */
     setupErrorHandling() {
-        // Handle uncaught errors
         window.addEventListener('error', (e) => {
-            console.error('Uncaught error:', e.error);
+            console.error('Uncaught error:', e.error || e.message || e);
         });
 
-        // Handle unhandled promise rejections
         window.addEventListener('unhandledrejection', (e) => {
-            console.error('Unhandled promise rejection:', e.reason);
+            console.error('Unhandled promise rejection:', e.reason || e);
         });
     }
 
@@ -139,13 +260,30 @@ class Application {
                     const timing = window.performance.timing;
                     const loadTime = timing.loadEventEnd - timing.navigationStart;
                     const domReady = timing.domContentLoadedEventEnd - timing.navigationStart;
-
-                    console.log(`Performance Metrics:`);
+                    console.log('Performance Metrics:');
                     console.log(`  - DOM Ready: ${domReady}ms`);
                     console.log(`  - Page Load: ${loadTime}ms`);
                 }, 0);
             });
         }
+    }
+
+    /**
+     * Setup page transition overlay
+     */
+    setupPageTransition() {
+        const transition = document.querySelector('.page-transition');
+        if (!transition) return;
+
+        document.body.classList.add('page-loading');
+        window.addEventListener('load', () => {
+            transition.classList.add('page-ready');
+            document.body.classList.remove('page-loading');
+            setTimeout(() => {
+                transition.style.opacity = '0';
+                transition.style.pointerEvents = 'none';
+            }, 900);
+        });
     }
 
     /**
@@ -159,20 +297,21 @@ class Application {
                 top: 50%;
                 left: 50%;
                 transform: translate(-50%, -50%);
-                background-color: #fff;
+                background-color: #12101f;
+                color: #f8f8ff;
                 padding: 2rem;
-                border-radius: 0.5rem;
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-                max-width: 500px;
+                border-radius: 1rem;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+                max-width: 520px;
                 z-index: 10000;
                 font-family: Arial, sans-serif;
             ">
-                <h2 style="color: #ef4444; margin-top: 0;">Application Error</h2>
-                <p style="color: #6b7280; line-height: 1.5;">
+                <h2 style="color: #a855f7; margin-top: 0;">Application Error</h2>
+                <p style="color: #cbd5e1; line-height: 1.5;">
                     ${errorMessage}
                 </p>
-                <p style="color: #9ca3af; font-size: 0.875rem;">
-                    Please try refreshing the page or contacting support.
+                <p style="color: #94a3b8; font-size: 0.9rem;">
+                    Please refresh the page or contact support.
                 </p>
             </div>
         `;
@@ -200,6 +339,7 @@ class Application {
      */
     async getProjectStats() {
         if (!this.projectController) return null;
+
         return {
             total: this.projectController.getProjectCount(),
             filtered: this.projectController.getFilteredProjectCount(),
@@ -246,16 +386,11 @@ class Application {
     }
 }
 
-/**
- * Initialize application when script loads
- */
 const app = new Application();
 app.init();
 
-// Export for external use
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = { Application, app };
 }
 
-// Make app available globally for debugging and external access
 window.portfolioApp = app;
