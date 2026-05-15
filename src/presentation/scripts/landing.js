@@ -142,16 +142,6 @@ const initThree = () => {
     animate();
 };
 
-const initLenis = () => {
-    const lenis = new Lenis({ duration: 1.35, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, smoothTouch: true });
-    function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-    return lenis;
-};
-
 const initAnimations = () => {
     gsap.registerPlugin(ScrollTrigger);
     gsap.utils.toArray('.reveal').forEach((section) => {
@@ -201,7 +191,6 @@ const init = () => {
     initMenu();
     initProgress();
     initThree();
-    initLenis();
     initAnimations();
     initHoverEffects();
     initForm();
