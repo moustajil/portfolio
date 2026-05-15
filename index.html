@@ -3,210 +3,325 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Premium animated mobile app landing page with polished gradients, ios mockup animations, and smooth GSAP motion.">
-    <meta name="keywords" content="mobile app landing, startup design, GSAP, Swiper, dark mode, hero animations">
-    <title>Aerio – Mobile Experience Redefined</title>
+    <meta name="description" content="Aimad Moustajil — Futuristic Full Stack .NET & Mobile Engineer portfolio with premium motion, clear structure, and polished digital experiences.">
+    <meta name="keywords" content="Aimad Moustajil, .NET, mobile engineer, portfolio, Three.js, GSAP, Lenis, futuristic UI">
+    <title>Aimad Moustajil — Full Stack .NET & Mobile Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/10.1.0/swiper-bundle.min.css" integrity="sha512-QiIEDkYbnAlUz7JZxZmV9T+3Uq3cDrlGXzMtz/f8ELskjUFm7N4bCOkHgsZxKCa7+3az+T67Q04Mrb8sEKAeZw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="src/presentation/styles/base.css">
     <link rel="stylesheet" href="src/presentation/styles/layout.css">
     <link rel="stylesheet" href="src/presentation/styles/components.css">
     <link rel="stylesheet" href="src/presentation/styles/responsive.css">
 </head>
 <body class="dark-mode">
-    <div class="page-transition"></div>
-    <div class="custom-cursor"></div>
-
-    <nav class="navbar">
-        <div class="container navbar-inner">
-            <a href="#home" class="navbar-brand">AERIO</a>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#features" class="nav-link">Features</a></li>
-                <li><a href="#stats" class="nav-link">Stats</a></li>
-                <li><a href="#screens" class="nav-link">Screens</a></li>
-                <li><a href="#cta" class="nav-link">Get Started</a></li>
-            </ul>
-            <div class="navbar-actions">
-                <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode">☀️</button>
-                <a href="#cta" class="btn btn-primary">Download App</a>
+    <div class="loader-screen" id="loaderScreen">
+        <div class="loader-inner">
+            <div class="loader-mark">AM</div>
+            <div class="loader-title">Aimad Moustajil</div>
+            <div class="loader-progress">
+                <div class="loader-bar" id="loaderBar"></div>
             </div>
-            <button class="hamburger" aria-label="Toggle navigation menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="loader-percent" id="loaderPercent">0%</div>
         </div>
-    </nav>
+    </div>
 
-    <main>
-        <section class="hero" id="home">
-            <div class="hero-shape blob blob-1"></div>
-            <div class="hero-shape blob blob-2"></div>
-            <div class="hero-shape wave wave-1"></div>
-            <div class="hero-shape wave wave-2"></div>
-            <div class="container hero-grid">
-                <div class="hero-copy reveal">
-                    <span class="eyebrow">Premium Mobile Launch</span>
-                    <h1>Build delightful mobile experiences with effortless motion and beautiful product polish.</h1>
-                    <p>Launch your next app with a premium landing page that feels as modern and fluid as Stripe, Linear, and the best startup brands.</p>
-                    <div class="hero-buttons">
-                        <a href="#screens" class="btn btn-primary">See Screens</a>
-                        <a href="#features" class="btn btn-secondary">Explore Features</a>
-                    </div>
-                    <div class="hero-badges">
-                        <span class="badge">Auto-play interactions</span>
-                        <span class="badge">Floating UI system</span>
-                        <span class="badge">Dark / light mode</span>
-                    </div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-label" id="cursorLabel">Explore</div>
+    <div class="progress-line" id="progressLine"></div>
+
+    <div class="background-stage">
+        <canvas id="bgCanvas"></canvas>
+        <div class="bg-lights"></div>
+    </div>
+
+    <div class="app-shell">
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="#home" class="brand">Aimad<span>•</span></a>
+                <nav class="nav-links" id="navLinks">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#tech">Tech</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="theme-switch" id="themeSwitch" aria-label="Toggle theme">Light</button>
                 </div>
-                <div class="hero-mockup reveal delay">
-                    <div class="mockup-phone">
-                        <div class="mockup-camera"></div>
-                        <div class="mockup-screen">
-                            <img src="src/presentation/assets/images.jpeg" alt="App screen preview" loading="lazy">
-                        </div>
-                        <div class="mockup-footer"></div>
-                    </div>
-                    <div class="mockup-floating">
-                        <div class="floating-card card-1">
-                            <strong>35%</strong>
-                            <p>Faster onboarding flow</p>
-                        </div>
-                        <div class="floating-card card-2">
-                            <strong>Live</strong>
-                            <p>Realtime sync & team motion</p>
-                        </div>
-                    </div>
-                </div>
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
-        </section>
+        </header>
 
-        <section class="featured-section" id="features">
-            <div class="container section-inner">
-                <div class="section-heading reveal">
-                    <span class="eyebrow">Why Aerio</span>
-                    <h2>Design systems, motion, and clarity for modern product teams.</h2>
-                </div>
-                <div class="feature-grid">
-                    <article class="feature-card reveal delay-1">
-                        <span class="feature-icon">✨</span>
-                        <h3>Animated UI workflow</h3>
-                        <p>Floating cards, morphing backgrounds, and micro-interactions that elevate every scroll.</p>
-                    </article>
-                    <article class="feature-card reveal delay-2">
-                        <span class="feature-icon">📱</span>
-                        <h3>iPhone mockup ready</h3>
-                        <p>Showcase clean mobile screens with a premium device frame and subtle parallax motion.</p>
-                    </article>
-                    <article class="feature-card reveal delay-3">
-                        <span class="feature-icon">⚡</span>
-                        <h3>Instant feedback</h3>
-                        <p>Auto-playing sections and interactive counters keep attention focused on core value.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="stats-section" id="stats">
-            <div class="container stats-grid">
-                <div class="stat-card reveal">
-                    <span class="stat-value" data-value="4.8">0</span>
-                    <p>App store rating</p>
-                </div>
-                <div class="stat-card reveal delay-1">
-                    <span class="stat-value" data-value="120">0</span>
-                    <p>Weekly growth</p>
-                </div>
-                <div class="stat-card reveal delay-2">
-                    <span class="stat-value" data-value="95">0</span>
-                    <p>Customer retention</p>
-                </div>
-                <div class="stat-card reveal delay-3">
-                    <span class="stat-value" data-value="8">0</span>
-                    <p>Secured integrations</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="screens-section" id="screens">
-            <div class="container section-inner">
-                <div class="section-heading reveal">
-                    <span class="eyebrow">Snapshots</span>
-                    <h2>Auto-playing app screens for polished product storytelling.</h2>
-                </div>
-                <div class="screen-slider swiper reveal delay-1">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide screen-card">
-                            <img src="src/presentation/assets/images.jpeg" alt="Dashboard screen" loading="lazy">
-                            <div class="screen-copy">
-                                <h3>Daily insights</h3>
-                                <p>Track your engagement and growth with a minimalist dashboard.</p>
+        <main>
+            <section class="hero-section" id="home">
+                <div class="container hero-grid">
+                    <div class="hero-copy reveal">
+                        <p class="eyebrow">Futuristic engineer</p>
+                        <h1>
+                            <span>Aimad</span>
+                            <span>Moustajil</span>
+                            <span>Full Stack .NET & Mobile Engineer</span>
+                        </h1>
+                        <p class="hero-description">Building scalable mobile and web experiences with thoughtful structure, premium motion, and polished product design.</p>
+                        <div class="hero-buttons">
+                            <a href="#projects" class="btn btn-primary">View Projects</a>
+                            <a href="#contact" class="btn btn-ghost">Hire Me</a>
+                        </div>
+                        <div class="hero-badges">
+                            <span>Cloud-ready backends</span>
+                            <span>Product-first systems</span>
+                            <span>Fluid motion UI</span>
+                        </div>
+                    </div>
+                    <div class="hero-visual reveal delay">
+                        <div class="hero-avatar-wrapper">
+                            <img class="hero-avatar" src="src/presentation/assets/images.jpeg" alt="Aimad Moustajil portrait">
+                        </div>
+                        <div class="hero-card">
+                            <div class="hero-tag">Full Stack / Mobile Engineer</div>
+                            <h2>Delivering elegant products with clear structure and crafted motion.</h2>
+                            <div class="hero-stats">
+                                <div><strong>10+</strong><span>Years crafting apps</span></div>
+                                <div><strong>40+</strong><span>Projects shipped</span></div>
                             </div>
                         </div>
-                        <div class="swiper-slide screen-card">
-                            <img src="src/presentation/assets/images.jpeg" alt="Messaging screen" loading="lazy">
-                            <div class="screen-copy">
-                                <h3>Smart conversations</h3>
-                                <p>Rich messaging and quick actions designed for modern workflows.</p>
+                        <div class="hero-floating-cards">
+                            <div class="float-card glow-card">.NET Core</div>
+                            <div class="float-card glow-card delay-1">Flutter</div>
+                            <div class="float-card glow-card delay-2">React</div>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="https://github.com" target="_blank" rel="noreferrer" class="icon-btn">GitHub</a>
+                            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="icon-btn">LinkedIn</a>
+                            <a href="mailto:hello@aimadmoustajil.dev" class="icon-btn">Email</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section" id="about">
+                <div class="container section-inner">
+                    <div class="section-heading reveal">
+                        <span class="eyebrow">About</span>
+                        <h2>Structured engineering, polished motion, and product-led UX.</h2>
+                    </div>
+                    <div class="about-grid">
+                        <div class="about-panel reveal">
+                            <h3>Backends built to scale</h3>
+                            <p>Architecting ASP.NET Core ecosystems, REST APIs, and SQL Server pipelines that power fast, reliable product backends.</p>
+                        </div>
+                        <div class="about-panel reveal delay-1">
+                            <h3>Mobile experiences that feel alive</h3>
+                            <p>Creating Flutter journeys with performance-first interfaces and native-grade motion that delight end users.</p>
+                        </div>
+                        <div class="about-panel reveal delay-2">
+                            <h3>Design systems with purpose</h3>
+                            <p>Combining UI/UX intuition with polished glassmorphism, typography, and motion to elevate every screen.</p>
+                        </div>
+                    </div>
+                    <div class="about-highlights reveal delay-3">
+                        <div class="highlight-card"><strong>Architecture</strong><span>Microservices · Cloud & Edge</span></div>
+                        <div class="highlight-card"><strong>Performance</strong><span>60 FPS motion · optimized loading</span></div>
+                        <div class="highlight-card"><strong>Security</strong><span>Secure APIs · audit-ready systems</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tech-section" id="tech">
+                <div class="container section-inner">
+                    <div class="section-heading reveal">
+                        <span class="eyebrow">Tech stack</span>
+                        <h2>Tools and languages powering premium apps.</h2>
+                    </div>
+                    <div class="tech-marquee reveal delay">
+                        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>ASP.NET Core</span><span>SQL Server</span><span>REST API</span><span>Flutter</span><span>Dart</span><span>Docker</span><span>Firebase</span><span>Git</span><span>Linux</span>
+                    </div>
+                    <div class="tech-grid">
+                        <div class="tech-card reveal">
+                            <strong>Frontend</strong>
+                            <p>HTML · CSS · JavaScript · React</p>
+                        </div>
+                        <div class="tech-card reveal delay-1">
+                            <strong>Backend</strong>
+                            <p>ASP.NET Core · SQL Server · REST APIs</p>
+                        </div>
+                        <div class="tech-card reveal delay-2">
+                            <strong>Mobile</strong>
+                            <p>Flutter · Dart · Native integrations</p>
+                        </div>
+                        <div class="tech-card reveal delay-3">
+                            <strong>Tools</strong>
+                            <p>Docker · Firebase · Git · Linux</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="projects-section" id="projects">
+                <div class="container section-inner">
+                    <div class="section-heading reveal">
+                        <span class="eyebrow">Projects</span>
+                        <h2>High-quality deliverables with clear goals and robust execution.</h2>
+                    </div>
+                    <div class="project-scroller reveal delay-1">
+                        <article class="project-card">
+                            <div class="project-preview project-preview-1"></div>
+                            <div class="project-copy">
+                                <span class="project-label">Flutter mobile app</span>
+                                <h3>Pulse Ticket</h3>
+                                <p>Smart ticket booking with live updates, immersive UX, and polished motion transitions.</p>
+                                <div class="project-meta"><span>Flutter</span><span>Dart</span><span>Firebase</span></div>
+                                <div class="project-actions"><a href="#" class="btn btn-secondary">Live demo</a><a href="#" class="btn btn-ghost">GitHub</a></div>
+                            </div>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-preview project-preview-2"></div>
+                            <div class="project-copy">
+                                <span class="project-label">.NET backend</span>
+                                <h3>Nova API Suite</h3>
+                                <p>Robust .NET Core backend with high-throughput services, secure endpoints, and scalable architecture.</p>
+                                <div class="project-meta"><span>ASP.NET Core</span><span>SQL Server</span><span>Docker</span></div>
+                                <div class="project-actions"><a href="#" class="btn btn-secondary">Live demo</a><a href="#" class="btn btn-ghost">GitHub</a></div>
+                            </div>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-preview project-preview-3"></div>
+                            <div class="project-copy">
+                                <span class="project-label">Data analytics dashboard</span>
+                                <h3>PixelFlow Analytics</h3>
+                                <p>Modern dashboard system with dynamic data, floating cards, and real-time insights.</p>
+                                <div class="project-meta"><span>React</span><span>TypeScript</span><span>GraphQL</span></div>
+                                <div class="project-actions"><a href="#" class="btn btn-secondary">Live demo</a><a href="#" class="btn btn-ghost">GitHub</a></div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="experience-section" id="experience">
+                <div class="container section-inner">
+                    <div class="section-heading reveal">
+                        <span class="eyebrow">Experience</span>
+                        <h2>Career milestones grounded in real delivery.</h2>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item reveal">
+                            <div class="timeline-point"></div>
+                            <div class="timeline-panel">
+                                <span class="timeline-date">2025 · Senior Engineer</span>
+                                <h3>Operations Platform</h3>
+                                <p>Lead development of a full stack system combining .NET APIs, Flutter mobile, and dashboard tooling.</p>
                             </div>
                         </div>
-                        <div class="swiper-slide screen-card">
-                            <img src="src/presentation/assets/images.jpeg" alt="Profile screen" loading="lazy">
-                            <div class="screen-copy">
-                                <h3>Personalized home</h3>
-                                <p>A curated home experience that adapts to your user behavior.</p>
+                        <div class="timeline-item reveal delay-1">
+                            <div class="timeline-point"></div>
+                            <div class="timeline-panel">
+                                <span class="timeline-date">2023 · Freelance</span>
+                                <h3>Launch-ready startups</h3>
+                                <p>Delivered polished landing experiences and backend integrations for emerging SaaS teams.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item reveal delay-2">
+                            <div class="timeline-point"></div>
+                            <div class="timeline-panel">
+                                <span class="timeline-date">2021 · Mobile Engineering</span>
+                                <h3>Cross-platform products</h3>
+                                <p>Built performant Flutter applications with native capabilities and custom animations.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="swiper-pagination"></div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="logos-section reveal" id="partners">
-            <div class="container">
-                <p class="logos-label">Trusted by modern teams</p>
-                <div class="marquee">
-                    <div class="marquee-track">
-                        <span>Neon Labs</span>
-                        <span>FlowBase</span>
-                        <span>Nova Venture</span>
-                        <span>Pulse AI</span>
-                        <span>LaunchKit</span>
-                        <span>Neon Labs</span>
-                        <span>FlowBase</span>
-                        <span>Nova Venture</span>
+            <section class="services-section" id="services">
+                <div class="container section-inner">
+                    <div class="section-heading reveal">
+                        <span class="eyebrow">Services</span>
+                        <h2>Premium engineering and product systems.</h2>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card reveal">
+                            <h3>Full Stack Development</h3>
+                            <p>End-to-end systems with .NET backends, web frontends, and integrated data flows.</p>
+                        </div>
+                        <div class="service-card reveal delay-1">
+                            <h3>Mobile App Development</h3>
+                            <p>Flutter products built for speed, polish, and native-grade motion.</p>
+                        </div>
+                        <div class="service-card reveal delay-2">
+                            <h3>API & Infrastructure</h3>
+                            <p>Secure APIs, database design, Docker deployment, and production-grade observability.</p>
+                        </div>
+                        <div class="service-card reveal delay-3">
+                            <h3>UI/UX Design</h3>
+                            <p>Glassmorphism layouts, premium spacing, and motion-led interactions.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="cta-section" id="cta">
-            <div class="container cta-card reveal">
-                <div>
-                    <span class="eyebrow">Ready to launch</span>
-                    <h2>Bring your product story to life with a premium mobile landing page.</h2>
+            <section class="testimonials-section" id="testimonials">
+                <div class="container section-inner">
+                    <div class="section-heading reveal">
+                        <span class="eyebrow">Testimonials</span>
+                        <h2>Words from teams and collaborators.</h2>
+                    </div>
+                    <div class="testimonials-grid reveal delay-1">
+                        <div class="testimonial-card">
+                            <p>“Aimad turned our SaaS vision into a stunning product with fast delivery and premium motion design.”</p>
+                            <span>— Product Lead</span>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>“The backend architecture and mobile rollout were flawless — the app feels polished and powerful.”</p>
+                            <span>— CTO</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="cta-actions">
-                    <a href="#screens" class="btn btn-primary">Start Design</a>
-                    <a href="#features" class="btn btn-secondary">View Features</a>
+            </section>
+
+            <section class="contact-section" id="contact">
+                <div class="container section-inner contact-grid reveal">
+                    <div class="contact-copy">
+                        <span class="eyebrow">Contact</span>
+                        <h2>Let’s build something extraordinary.</h2>
+                        <p>Ready to launch your next product with advanced engineering, motion design, and high-performance systems.</p>
+                        <div class="contact-links">
+                            <a href="mailto:hello@aimadmoustajil.dev">Email</a>
+                            <a href="https://wa.me/1234567890" target="_blank" rel="noreferrer">WhatsApp</a>
+                            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+                        </div>
+                    </div>
+                    <form class="contact-form" action="#" method="post">
+                        <label><span>Name</span><input type="text" name="name" placeholder="Your name" required></label>
+                        <label><span>Email</span><input type="email" name="email" placeholder="you@example.com" required></label>
+                        <label><span>Message</span><textarea name="message" rows="5" placeholder="Describe your project"></textarea></label>
+                        <button type="submit" class="btn btn-primary">Send message</button>
+                    </form>
                 </div>
+            </section>
+        </main>
+
+        <footer class="footer reveal delay-1">
+            <div class="container footer-inner">
+                <span class="footer-logo">AM</span>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <p>© 2026 Aimad Moustajil</p>
             </div>
-        </section>
-    </main>
+        </footer>
+    </div>
 
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p>Built for modern products — smooth, expressive, and performance-first.</p>
-        </div>
-    </footer>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.36/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/10.1.0/swiper-bundle.min.js" integrity="sha512-PPzN30btBceXYOQqo0MjEozdXig5xuidcI8PoHqzLfpQ6q59NdJpE8kS9W7rsnsZ9e0cand5cKG8G9MjdKqjHQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="src/presentation/scripts/landing.js"></script>
 </body>
 </html>
