@@ -24,7 +24,6 @@ body{
   -moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
 }
-.container{max-width:1150px;margin:0 auto;padding:24px}
 
 /* Animated gradient backdrop */
 .bg-gradient{
@@ -66,7 +65,7 @@ body{
 .btn-magnetic{position:relative;will-change:transform}
 
 /* Hero */
-.hero{min-height:88vh;display:flex;align-items:center;padding-top:80px}
+.hero{min-height:88vh;display:flex;align-items:center;padding-top:80px;width:100%}
 .hero-grid{display:grid;grid-template-columns:1fr 520px;align-items:center;gap:40px}
 .hero-title{font-size:clamp(28px,5vw,48px);margin:0;color:var(--text);line-height:1.02}
 .hero-sub{color:var(--muted);margin-top:14px}

@@ -1,17 +1,6 @@
 ﻿const initTheme = () => {
-    const switchBtn = document.getElementById('themeSwitch');
-    const stored = localStorage.getItem('aimadTheme');
-    const theme = stored || 'dark';
-    const applyTheme = (mode) => {
-        document.body.classList.toggle('dark-mode', mode === 'dark');
-        document.body.classList.toggle('light-mode', mode === 'light');
-        switchBtn.textContent = mode === 'light' ? 'Dark' : 'Light';
-        localStorage.setItem('aimadTheme', mode);
-    };
-    switchBtn.addEventListener('click', () => {
-        applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
-    });
-    applyTheme(theme);
+    document.body.classList.add('dark-mode');
+    document.body.classList.remove('light-mode');
 };
 
 const initLoader = () => {
